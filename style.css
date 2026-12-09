@@ -286,7 +286,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(-
 .post h2 { font-size: 1.6rem; font-weight: 700; margin: 3rem 0 1rem; }
 .post h3 { font-size: 1.2rem; font-weight: 700; margin: 2.25rem 0 0.75rem; }
 
-.post ol { padding-left: 1.25rem; margin: 0 0 1.25rem; }
+.post ol, .post ul { padding-left: 1.25rem; margin: 0 0 1.25rem; }
 .post li { margin-bottom: 0.75rem; }
 
 .post-cta {
@@ -318,6 +318,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(-
 
 .post-item h2 { margin: 0.25rem 0 0.75rem; font-size: 1.35rem; color: var(--ink); }
 .post-item p { margin: 0; }
+.post-item + .post-item { margin-top: 1.25rem; }
 
 /* Footer */
 .footer {

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>There Won't Be a Big Bang | Warner Design &amp; Technology</title>
+  <meta name="description" content="A six-step playbook for moving logins to post-quantum credentials: upgrade, deploy, bootstrap, monitor, policy, and deprecate, with a way back at every step.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="There Won't Be a Big Bang: A Playbook for Moving Logins to Post-Quantum">
+  <meta property="og:description" content="A six-step playbook for moving logins to post-quantum credentials, with a way back at every step.">
+  <meta property="og:url" content="https://warnerdesigntechnology.com/blog/post-quantum-migration-playbook/">
+  <meta property="og:image" content="https://warnerdesigntechnology.com/img/headshot.jpg">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">Warner <span>Design &amp; Technology</span></a>
+      <div class="nav-links">
+        <a href="../../index.html#what-i-do">What I do</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../index.html">Writing</a>
+        <a class="nav-cta" href="../../index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="post-hero">
+    <div class="container post-container">
+      <p class="eyebrow"><a href="../index.html">Writing</a> · Security &amp; Identity</p>
+      <h1>There Won't Be a Big Bang: A Playbook for Moving Logins to Post-Quantum</h1>
+      <p class="post-meta">Tommy Warner · December 2026 · 6 min read</p>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="container post-container">
+
+        <p class="post-lede">Passkeys were a huge win for authentication. But the encryption underneath them won't last forever.</p>
+
+        <p>NIST, the US standards body, has already <a href="https://csrc.nist.gov/pubs/fips/204/final">published post-quantum signature standards</a> and <a href="https://www.helpnetsecurity.com/2026/10/28/nist-post-quantum-cryptography-migration-roadmap/">set a timeline</a> to retire today's most common encryption: deprecated after 2030 and disallowed after 2035. At some point, every company that rolled out passkeys will have to move its users onto new credentials built on quantum-resistant cryptography.</p>
+
+        <p>Post-quantum passkeys aren't here yet. The standards bodies and vendors are still working out exactly how they'll fit into the passkey world. But we already know a lot about how this migration will go, because we just did one.</p>
+
+        <h2>Why logins aren't the first fire, but can't wait either</h2>
+
+        <p>Most of the post-quantum urgency you hear about is "harvest now, decrypt later": attackers stealing encrypted data today and unlocking it once quantum computers are powerful enough. That threat is real, but it mostly applies to encrypted data, not logins.</p>
+
+        <p>A login is different. A passkey signature can't be stored today and replayed years from now. The risk to authentication arrives when a capable quantum computer actually exists and can forge signatures.</p>
+
+        <p>So why start now? Because credential migrations take years. Servers need updating, apps need updating, hardware has to be bought, and people have to change habits. If you wait for the threat to arrive, you're already too late.</p>
+
+        <h2>There won't be a big bang</h2>
+
+        <p>There has almost never been a "big bang" cutover from one credential to another, where everyone switches overnight.</p>
+
+        <p>It's a huge risk for users. It's a huge risk for the company. And it's a huge risk of downtime. Authentication is what Microsoft calls <a href="https://learn.microsoft.com/en-us/security/compass/privileged-access-access-model">tier 0</a>: the systems everything else depends on. If it fails for any reason, you need a way to get people back to work.</p>
+
+        <p>"Passkeys today, post-quantum tomorrow" isn't a realistic plan. The realistic plan is a gradual migration, in stages, with a way back at every step.</p>
+
+        <p>Here's how I'd run it.</p>
+
+        <h2>Step 1: Upgrade</h2>
+
+        <p>Get your technology ready before you touch a single user.</p>
+
+        <ul>
+          <li><strong>Authentication servers</strong> need the latest post-quantum capabilities.</li>
+          <li><strong>Authenticator apps</strong> need updates to create and use post-quantum credentials.</li>
+          <li><strong>Mobile devices</strong> may need new hardware, depending on which algorithms the industry lands on.</li>
+          <li><strong>Hardware authenticators</strong> like security keys and badges may need to be purchased and issued again.</li>
+        </ul>
+
+        <p>That last one deserves early attention. Hardware buying and replacement cycles are long, and they're the part of this most likely to need a budget line.</p>
+
+        <p>Before any of this, you need to know what you have: which servers, apps, devices, and authenticators are in use today. You can't plan an upgrade without an inventory.</p>
+
+        <h2>Step 2: Deploy</h2>
+
+        <p>Start with brand new users.</p>
+
+        <p>New hires have no old credentials to migrate and no habits to change. They're the cleanest place to start, so they should be the first people issued post-quantum credentials.</p>
+
+        <p>Existing users get it as an option. If they want to register a post-quantum credential themselves, they can. Nobody is forced yet.</p>
+
+        <h2>Step 3: Bootstrap</h2>
+
+        <p>This is where you bring existing users along without making them start from scratch.</p>
+
+        <p>Bootstrapping means taking a login someone already has, like a passkey or even a password, and adding a new credential on top of it. The user signs in the way they always do, and right afterward they're offered the new credential.</p>
+
+        <p>We've seen this work at scale. Since iOS 18, Apple has let apps <a href="https://developer.apple.com/videos/play/wwdc2024/10125/">automatically create a passkey</a> for users right after they sign in with a password. Plenty of services prompt users to add a passkey or turn on Face ID immediately after login. The same pattern will work for post-quantum credentials.</p>
+
+        <p>There's a catch worth planning for: <strong>a new credential is only as trustworthy as the login used to create it.</strong></p>
+
+        <p>Bootstrapping a post-quantum credential from a passkey is fine today, while today's encryption is still strong. Once that encryption is broken, a passkey can no longer prove someone is who they say they are. That means bootstrapping has a deadline. It needs to be finished before the old cryptography is at risk.</p>
+
+        <p>Bootstrapping from a password is weaker from day one, because the new credential inherits a password's level of trust. For high-risk accounts, getting the new credential should involve stronger identity checks, the same way you'd handle a new hire or a lost device.</p>
+
+        <h2>Step 4: Monitor</h2>
+
+        <p>Next, look at every login and sort users into groups:</p>
+
+        <ul>
+          <li>Who's still using legacy MFA</li>
+          <li>Who's using a traditional passkey</li>
+          <li>Who's using a post-quantum credential</li>
+        </ul>
+
+        <p>This step is purely about visibility. You're not blocking anyone yet. You're learning how far along you are, who's lagging, and why.</p>
+
+        <p>This is also where you find the stragglers: users whose devices can't upgrade, shared accounts, service accounts, and edge cases nobody remembered. Every one of them needs a plan before the next step.</p>
+
+        <h2>Step 5: Policy</h2>
+
+        <p>Now you start requiring the new credential, using policy rather than deleting anything.</p>
+
+        <p>In a tool like Microsoft Entra ID, conditional access policies can require specific types of login. Once vendors can identify post-quantum credentials, the same approach can require them for users who have one.</p>
+
+        <p>The key is that users keep their existing credentials. Policy just stops them from being used. If something goes wrong, you change the policy back and everyone can sign in again within minutes.</p>
+
+        <p><strong>It's a lot easier to roll back a policy than to issue someone a new credential.</strong> That reversibility is what makes this safe.</p>
+
+        <h2>Step 6: Deprecate</h2>
+
+        <p>Only at the very end do you remove the old credentials.</p>
+
+        <p>Once the policy has been enforced for a while and you're confident nobody needs their traditional passkey anymore, you can deprecate it completely. From then on, only post-quantum credentials exist.</p>
+
+        <p>Make sure account recovery is ready first. When someone loses their only device, the way they get back in has to issue a post-quantum credential, with the same strong identity checks as everything else.</p>
+
+        <h2>We've done this before</h2>
+
+        <p>None of this is new. It's the same path many companies just took from passwords to passkeys: upgrade the technology, start with new users, bootstrap everyone else, watch the data, enforce with policy, and retire the old method last.</p>
+
+        <p>We're not reinventing the wheel. We're taking the lessons from the passkey rollout and applying them to what comes next.</p>
+
+        <p>The companies that ran a good passkey rollout already have most of the playbook. The ones that struggled have a few years to learn from it, and the best time to start is before the deadline is close.</p>
+
+        <p><em>This is a follow-up to <a href="../passkeys-didnt-finish-the-job/index.html">Passkeys Didn't Finish the Job</a>.</em></p>
+
+        <div class="post-cta">
+          <a class="button" href="../../index.html#contact">Get in touch</a>
+          <a class="post-back" href="../index.html">← All writing</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Warner Design &amp; Technology</p>
+    </div>
+  </footer>
+
+</body>
+</html>
