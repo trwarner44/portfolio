@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passkeys Didn't Finish the Job | Warner Design &amp; Technology</title>
+  <meta name="description" content="Passkeys moved authentication a long way. Here are the three fights still open: how people get a login, old logins left switched on, and the next encryption change.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Passkeys Didn't Finish the Job: The Next Three Fights in Authentication">
+  <meta property="og:description" content="Passkeys moved authentication a long way. Here are the three fights still open.">
+  <meta property="og:url" content="https://warnerdesigntechnology.com/blog/passkeys-didnt-finish-the-job/">
+  <meta property="og:image" content="https://warnerdesigntechnology.com/img/headshot.jpg">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../index.html">Warner <span>Design &amp; Technology</span></a>
+      <div class="nav-links">
+        <a href="../../index.html#what-i-do">What I do</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../index.html">Writing</a>
+        <a class="nav-cta" href="../../index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="post-hero">
+    <div class="container post-container">
+      <p class="eyebrow"><a href="../index.html">Writing</a> · Security &amp; Identity</p>
+      <h1>Passkeys Didn't Finish the Job: The Next Three Fights in Authentication</h1>
+      <p class="post-meta">Tommy Warner · December 2026 · 6 min read</p>
+    </div>
+  </header>
+
+  <main>
+    <article class="post">
+      <div class="container post-container">
+
+        <p class="post-lede">I've worked in authentication long enough to watch the industry go through two big shifts. And both have been real wins. MFA made stolen passwords far less useful, and passkeys are the biggest leap forward logins have ever had. The industry should be proud of how far it's come. But the work isn't over.</p>
+
+        <p>Companies that rolled out passkeys are better protected than they've ever been. Attackers are still finding ways in, though, and how they're doing it tells you where the next few years are headed.</p>
+
+        <h2>Where we started: protecting the password</h2>
+
+        <p>For most of computing history, the password was the whole story. The first big shift was to stop trusting it alone.</p>
+
+        <p>That gave us multi-factor authentication (MFA): pair the password with something else. You've heard the formula. Something you know (a password or PIN), something you have (a phone or a card), something you are (a fingerprint or your face).</p>
+
+        <p>MFA helped, but it was messy. Every vendor did it differently, so users faced a new flow at every company and every app. Worse, many of those extra steps could still be phished. A text-message code or a push notification works just as well for an attacker who tricks you into handing it over.</p>
+
+        <h2>Where we are now: passkeys</h2>
+
+        <p>Passkeys fixed most of that.</p>
+
+        <p>Passkeys gave everyone the same experience. If you've used a passkey once, you know what to expect the next time. Every vendor builds to the same open standard, so any passkey works with any service that supports them.</p>
+
+        <p>Most importantly, passkeys are tied to the real website. A passkey for your bank won't work on a fake site that looks like your bank. Phishing resistance stopped being an add-on and became part of how the technology works.</p>
+
+        <p>The result has been huge. Billions of accounts can now sign in with passkeys, and large companies keep publishing success stories about rolling them out to their employees.</p>
+
+        <p>So authentication is solved, and we can all go home.</p>
+
+        <p>I wish.</p>
+
+        <h2>Where we're headed: the work that's left</h2>
+
+        <p>Attackers didn't give up when passkeys arrived. They moved. Three areas are getting their attention, and all three can hurt a company that has already "done passkeys."</p>
+
+        <h3>Securing how people get a login</h3>
+
+        <p>The first gap is how someone gets a login in the first place.</p>
+
+        <p>Think about a new employee on day one, or someone who lost their phone and needs to get back in. What happens? Usually they call the help desk, or get a temporary link by email, and then register a brand new passkey.</p>
+
+        <p>Attackers figured out that they don't need to phish the employee. They can phish the help desk. Call in, sound convincing, claim to be someone else, and walk away with a fresh, completely legitimate passkey on that person's account. Nothing about the passkey was broken. The attacker just got one issued to them.</p>
+
+        <p>This isn't hypothetical. CISA and the FBI have <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a">warned about exactly this</a>: one well-known hacking group calls IT help desks pretending to be employees and asks for password resets and new MFA devices. Some of the most expensive breaches of the last few years started that way.</p>
+
+        <p>The fix is identity verification: self-service flows that check a person really is who they say they are, with a government ID or a live selfie, before they get a new credential. Even the <a href="https://fidoalliance.org/it-brief-help-desks-emerge-as-cybersecurity-weak-spot-amid-rising-attacks/">FIDO Alliance</a>, the group behind passkeys, says help desks should verify who's calling instead of relying on guesswork. The industry is still fragmented here, and every vendor does it a little differently. But the goal is the same: make sure nobody can talk their way into someone else's account.</p>
+
+        <h3>Retiring the old logins</h3>
+
+        <p>Here's a pattern I've seen again and again. A company rolls out passkeys. Employees use them and love them. The project is declared a success.</p>
+
+        <p>But the old login methods never get turned off. The password is still there. The text-message code is still there as a backup. And attackers don't need to beat your strongest login. They just need one weaker way in.</p>
+
+        <p>The standards bodies agree. NIST's latest digital identity guidelines now <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">treat text-message and phone-call codes as "restricted"</a>, meaning they need extra safeguards to be used at all. CISA's advice is simpler: <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a">use phishing-resistant MFA</a>, like passkeys.</p>
+
+        <p>A passkey rollout isn't finished until the old methods are retired. As long as an older sign-in option still works, attackers will use it.</p>
+
+        <h3>Getting ready for the next encryption change</h3>
+
+        <p>This one is further out, but it's coming.</p>
+
+        <p>Passkeys, like almost everything online, rely on encryption that would take today's computers an impossibly long time to crack. Quantum computers could change that. The US standards body, NIST, has already proposed retiring today's most common encryption methods between 2030 and 2035.</p>
+
+        <p>When that happens, companies will need to move their users onto new credentials backed by stronger, quantum-resistant encryption. Nobody knows exactly how vendors will handle it yet. My guess is it will look a lot like the passkey rollout: enrollment campaigns, user education, and a long tail of old credentials that need cleaning up.</p>
+
+        <p>The companies that learned how to run a good passkey rollout will be ready to do it again. The ones that struggled the first time will struggle again.</p>
+
+        <h2>What to do now</h2>
+
+        <p>If your company has rolled out passkeys, or is planning to, start with three questions. They'll tell you how finished you really are:</p>
+
+        <ol>
+          <li><strong>How does someone get a new login when they're hired or lose their device?</strong> If the answer is "they call the help desk," find out how the help desk verifies who's calling.</li>
+          <li><strong>What old login methods are still switched on?</strong> Passwords, text-message codes and app-based push approvals all count. Every one of them is a way around your passkeys.</li>
+          <li><strong>Could we run this rollout again?</strong> If a new type of credential were required in a few years, do you have the playbook, the tools and the monitoring to move everyone over?</li>
+        </ol>
+
+        <h2>Let's finish the job</h2>
+
+        <p>Attackers never stop, and logins will always be one of their favorite targets. Passkeys moved the industry a long way. The next step is closing the gaps around them: how people get credentials, what weaker options are left behind, and what comes after today's encryption.</p>
+
+        <p>Companies need technology that takes human error out of the loop, and the industry needs shared standards that make it easy for everyone to adopt. We've done it once with passkeys. We can do it again.</p>
+
+        <p>If you're working through any of this at your company, I'd love to compare notes.</p>
+
+        <div class="post-cta">
+          <a class="button" href="../../index.html#contact">Get in touch</a>
+          <a class="post-back" href="../index.html">← All writing</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Warner Design &amp; Technology</p>
+    </div>
+  </footer>
+
+</body>
+</html>
