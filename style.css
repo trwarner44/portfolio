@@ -229,6 +229,34 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(-
 
 .card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
 
+/* Offers */
+.offer-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.offer-card { padding: clamp(1.25rem, 4vw, 2.5rem); }
+
+.offer-card h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+
+.offer-card .offer-tagline {
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.offer-card p { max-width: 55ch; }
+
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
 /* About */
 .about {
   display: grid;
@@ -298,6 +326,10 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; color: var(-
   padding-top: 2rem;
   border-top: 1px solid var(--border);
 }
+
+.post-offer { margin-top: 2.5rem; }
+.post .post-offer h2 { margin: 0 0 0.5rem; }
+.post-offer .offer-actions { align-items: center; }
 
 .post-back { font-weight: 600; text-decoration: none; }
 
