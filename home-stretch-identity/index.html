@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1efe8">
+  <title>Home Stretch Identity</title>
+  <meta name="description" content="Drive adoption of proven identity tools. Close the gaps attackers count on. Training, rollout, integration, and monitoring for phishing-resistant sign-in.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Home Stretch Identity">
+  <meta property="og:description" content="Drive adoption of proven identity tools. Close the gaps attackers count on.">
+  <meta property="og:image" content="assets/home-stretch-baseball.webp">
+  <style>
+    /* Brand, layout and slide components */
+    :root {
+      color-scheme: light;
+      --canvas: #f1efe8;
+      --paper: #faf9f4;
+      --ink: #112b3b;
+      --muted: #4e6368;
+      --line: #d6ded8;
+      --teal: #20675f;
+      --mint: #a6d7c6;
+      --wash: #e6f0ea;
+      --warn: #8c5129;
+      --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+      --serif: Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--sans); }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-underline-offset: .2em; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #288578; outline-offset: 4px; }
+    .deck {
+      width: min(100% - 48px, 1240px);
+      min-height: 100svh;
+      margin: auto;
+      display: grid;
+      padding-block: 0 12px;
+    }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .masthead { position: sticky; top: 0; z-index: 10; min-height: 62px; background: var(--canvas); }
+    .masthead-link { color: var(--teal); font-size: .9rem; font-weight: 680; text-decoration: none; }
+    .masthead-link:hover { text-decoration: underline; }
+    .wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.22rem; font-weight: 770; letter-spacing: -.055em; text-decoration: none; }
+    .mark { width: 17px; height: 17px; background: var(--teal); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+    .stage { display: grid; gap: clamp(18px, 2.6vw, 30px); min-width: 0; padding-top: 6px; }
+    .slide {
+      --slide-muted: var(--muted);
+      --slide-accent: var(--teal);
+      display: flex;
+      flex-direction: column;
+      min-height: clamp(560px, 75svh, 750px);
+      padding: clamp(30px, 5.4vw, 77px);
+      padding-bottom: clamp(24px, 3vw, 42px);
+      border: 1px solid #d9ddd3;
+      border-radius: 19px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px #112b3b0a;
+      scroll-margin-top: 74px;
+    }
+    .dark {
+      --slide-muted: #cedbd9;
+      --slide-accent: var(--mint);
+      background: #102b3a;
+      border-color: #102b3a;
+      color: var(--paper);
+    }
+    .eyebrow { margin: 0 0 19px; color: var(--slide-accent); font-size: .74rem; font-weight: 760; text-transform: uppercase; letter-spacing: .16em; }
+    h1, h2, h3, p, figure, ul { margin-top: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1, h2 { margin-bottom: 22px; font-weight: 680; letter-spacing: -.067em; line-height: 1.02; }
+    h1 { font-size: clamp(3rem, 7.4vw, 7.05rem); }
+    h2 { font-size: clamp(2.45rem, 5.2vw, 5rem); }
+    h3 { margin-bottom: 7px; letter-spacing: -.028em; }
+    em { color: var(--slide-accent); font-family: var(--serif); font-weight: 400; letter-spacing: -.065em; }
+    .lede { max-width: 43ch; margin-bottom: 0; color: var(--slide-muted); font-size: clamp(1.02rem, 1.8vw, 1.35rem); line-height: 1.55; }
+    .slide-body { flex: 1; display: grid; align-content: center; gap: clamp(25px, 4vw, 49px); min-width: 0; }
+    .split { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; }
+    .cover .split { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    .cover h1 { font-size: clamp(2.9rem, 6.1vw, 5.65rem); }
+    .cover h1 em { display: block; }
+    .cover .lede { max-width: 38ch; }
+    .cover-art, .momentum-art, .scoreboard { margin: 0; }
+    .cover-art img, .momentum-art img, .scoreboard img { display: block; width: 100%; height: auto; border-radius: 13px; }
+    .notes { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--slide-muted); font-size: 1rem; line-height: 1.65; }
+    .dark .notes { border-color: #ffffff26; }
+    .notes p { margin: 0 0 12px; max-width: 74ch; }
+    .notes p:last-child { margin-bottom: 0; }
+    .breach-trend { margin: 0; padding: clamp(12px, 2vw, 20px); border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .breach-trend h3 { margin-bottom: 16px; font-size: 1.1rem; }
+    .phishing-chart {
+      /* Vertical positions on a 0–25% scale, in order by DBIR edition. */
+      --year-2022: 32%;
+      --year-2023: 52%;
+      --year-2024: 24%;
+      --year-2025: 36%;
+      --year-2026: 36%;
+      --series: #ad4b14;
+      position: relative;
+      margin: 0 15px 32px 36px;
+      height: clamp(126px, 17vw, 210px);
+      border-bottom: 1px solid #aebdb7;
+      background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 20%);
+    }
+    .phishing-axis { position: absolute; inset: 0 calc(100% + 7px) 0 auto; display: flex; flex-direction: column; justify-content: space-between; width: 28px; color: var(--muted); text-align: right; font-size: .66rem; }
+    .phishing-axis span { height: 0; line-height: 0; }
+    .phishing-line {
+      position: absolute;
+      inset: 0;
+      background: var(--series);
+      clip-path: polygon(
+        0 calc(var(--year-2022) - 1.5px), 25% calc(var(--year-2023) - 1.5px),
+        50% calc(var(--year-2024) - 1.5px), 75% calc(var(--year-2025) - 1.5px),
+        100% calc(var(--year-2026) - 1.5px), 100% calc(var(--year-2026) + 1.5px),
+        75% calc(var(--year-2025) + 1.5px), 50% calc(var(--year-2024) + 1.5px),
+        25% calc(var(--year-2023) + 1.5px), 0 calc(var(--year-2022) + 1.5px)
+      );
+    }
+    .phishing-points { margin: 0; padding: 0; list-style: none; }
+    .phishing-points li { position: absolute; top: 0; bottom: 0; left: var(--x); width: 0; }
+    .phishing-points time, .phishing-value { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; }
+    .phishing-points time { top: calc(100% + 7px); color: var(--muted); font-size: .7rem; }
+    .phishing-value { top: calc(var(--y) - 25px); color: var(--series); font-size: .76rem; font-weight: 750; }
+    .phishing-points li::after { position: absolute; left: 0; top: var(--y); width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--series); content: ""; }
+    .breach-trend figcaption { margin-top: 12px; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+    .breach-trend strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: .94rem; }
+    .momentum-slide .lede { max-width: 66ch; }
+    .momentum-slide .slide-body, .scoreboard-slide .slide-body { margin-top: clamp(22px, 3vw, 36px); }
+    .scoreboard-slide .lede { max-width: 66ch; }
+    .momentum { margin: 0; padding: clamp(17px, 3vw, 35px); border: 1px solid var(--line); border-radius: 13px; background: var(--wash); }
+    .momentum figcaption { color: var(--ink); font-weight: 680; }
+    .momentum-milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 18px); margin: 20px 0 14px; padding: 0; list-style: none; text-align: center; }
+    .momentum-milestones li { display: grid; align-content: end; gap: 8px; }
+    .momentum-milestones strong { color: var(--teal); font-size: clamp(1.45rem, 3.5vw, 3.1rem); letter-spacing: -.06em; line-height: 1; }
+    .momentum-bar { height: calc(var(--billions) * clamp(12px, 1.9vw, 26px)); border-radius: 7px 7px 2px 2px; background: #b1cec3; }
+    .momentum-milestones li:nth-child(2) .momentum-bar { background: #74a599; }
+    .momentum-milestones li:last-child .momentum-bar { background: var(--teal); }
+    .momentum-milestones time { color: var(--ink); font-size: clamp(.74rem, 1.2vw, .88rem); font-weight: 660; white-space: nowrap; }
+    .momentum-source { margin: 0; color: var(--muted); font-size: .77rem; }
+    .credential-scale { margin: 0; padding: clamp(17px, 3vw, 34px); border: 1px solid var(--line); border-radius: 13px; background: var(--wash); }
+    .credential-pie {
+      width: clamp(105px, 15vw, 220px);
+      aspect-ratio: 1;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: conic-gradient(from -22deg, #74c5b0 0 calc(7 / (7 + 300) * 100%), var(--ink) 0);
+    }
+    .credential-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .credential-legend li { border-top: 3px solid #74c5b0; padding-top: 8px; }
+    .credential-legend li + li { border-color: var(--ink); }
+    .credential-legend strong { display: block; font-size: clamp(1.65rem, 3vw, 2.8rem); line-height: 1; letter-spacing: -.045em; }
+    .credential-legend p { margin: 6px 0; font-size: .87rem; }
+    .credential-scale a, .credential-scale figcaption { color: var(--muted); font-size: .77rem; }
+    .credential-scale figcaption { margin-top: 14px; }
+    .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .column { border-top: 2px solid var(--teal); padding: 17px 0 0; }
+    .column h3 { font-size: clamp(1.12rem, 2.3vw, 1.5rem); }
+    .column p { margin: 0; color: var(--slide-muted); line-height: 1.55; }
+    .wide-art-slide, .identity-slide, .evolution-slide { padding-top: clamp(23px, 3.2vw, 42px); }
+    .wide-art-slide .slide-body, .identity-slide .slide-body, .evolution-slide .slide-body { gap: 16px; }
+    .wide-art-slide h2, .identity-slide h2, .evolution-slide h2 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 3.7rem); }
+    .wide-art { width: min(100%, 86svh, 840px); margin: 0 auto; }
+    .wide-art img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .dugout-tools { margin-top: 11px; color: var(--warn); font-size: .93rem; font-weight: 680; text-align: right; }
+    .service-sequence { margin-top: 11px; color: var(--slide-accent); font-size: .93rem; font-weight: 680; text-align: center; }
+    .wide-art-slide .notes, .identity-slide .notes, .evolution-slide .notes { margin-top: 18px; }
+    .identity-evidence { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: stretch; width: min(100%, 95svh, 980px); margin: 0 auto; gap: 14px; }
+    .identity-figure { margin: 0; align-self: center; }
+    .identity-figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .human-element { display: grid; align-content: center; gap: 8px; padding: clamp(12px, 2vw, 25px); border: 1px solid var(--line); border-radius: 10px; background: var(--wash); }
+    .human-element strong { color: var(--teal); font-size: clamp(2.35rem, 5vw, 4.8rem); letter-spacing: -.075em; line-height: 1; }
+    .human-element p { margin: 0; font-size: .92rem; font-weight: 620; }
+    .human-element a { color: var(--muted); font-size: .77rem; }
+    .identity-slide .lede { margin-top: 7px; }
+    .identity-slide .column { padding-top: 9px; }
+    .identity-slide .column h3 { font-size: clamp(1rem, 1.85vw, 1.3rem); }
+    .identity-slide .column p { font-size: .9rem; line-height: 1.4; }
+    .evolution-visuals { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.45fr); align-items: center; gap: 16px; width: min(100%, 108svh, 950px); margin: 0 auto; }
+    .on-deck-photo { margin: 0; }
+    .media-stack { position: relative; container-type: inline-size; width: 100%; margin: 0 auto; }
+    .media-stack img, .on-deck-photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .media-clippings { margin: 0; padding: 0; list-style: none; }
+    .media-clippings li { position: absolute; top: var(--clip-top); left: var(--clip-left); width: var(--clip-width); transform: translateY(-50%); }
+    .media-clippings li span { display: block; margin-bottom: .25em; color: var(--muted); font-size: clamp(.4rem, 1.5cqw, .73rem); font-weight: 700; line-height: 1.15; }
+    .media-clippings a { display: block; color: var(--ink); font: 700 clamp(.57rem, 3cqw, 1.55rem)/1.06 var(--serif); text-decoration: none; }
+    .media-clippings a:hover { text-decoration: underline; }
+    .uber-clipping { --clip-top: 20.3%; --clip-left: 6.4%; --clip-width: 58%; }
+    .mgm-clipping { --clip-top: 49.8%; --clip-left: 11.8%; --clip-width: 58%; }
+    .musk-clipping { --clip-top: 79.5%; --clip-left: 17.4%; --clip-width: 69%; }
+    .evolution-points .column { padding-top: 9px; }
+    .evolution-points h3 { margin: 0; font-size: clamp(.92rem, 1.7vw, 1.2rem); }
+    .wide-art-slide .eyebrow { margin-bottom: 10px; }
+    .service-points { margin: 0; padding: 0; list-style: none; }
+    .service-points .column { padding-top: 9px; }
+    .service-points h3 { margin: 0; font-size: clamp(.92rem, 1.7vw, 1.2rem); }
+    .pilot-visuals { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr); align-items: center; gap: 16px; width: min(100%, 118svh, 1000px); margin: 0 auto; }
+    .pilot-visuals figure { margin: 0; }
+    .pilot-visuals img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .pilot-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pilot-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--mint); border-radius: 7px; font-weight: 680; text-decoration: none; }
+    .pilot-actions a:first-child { background: var(--mint); color: #102b3a; }
+    .pilot-actions a:hover { box-shadow: inset 0 0 0 1px var(--mint); }
+    .site-footer { padding: 26px 0 14px; color: var(--muted); font-size: .83rem; }
+    .site-footer p { margin: 0; }
+    .closing-ask { margin: 7px 0 0; color: var(--slide-accent); font-size: clamp(1.02rem, 1.8vw, 1.35rem); font-weight: 680; line-height: 1.45; }
+    @media (max-width: 760px) {
+      .deck { width: calc(100% - 24px); }
+      .slide { min-height: 0; padding: 28px 23px 24px; }
+      .split, .cover .split { grid-template-columns: minmax(0, 1fr); }
+      .evolution-visuals { width: min(100%, 560px); grid-template-columns: minmax(0, 1fr); }
+      .on-deck-photo { width: min(100%, 340px); margin-inline: auto; }
+      .pilot-visuals { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 460px) {
+      .columns { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+      .identity-evidence { grid-template-columns: minmax(0, 1fr); }
+      .column { padding-top: 9px; }
+      .media-stack { width: calc(100% + 28px); margin-inline: -14px; }
+      .uber-clipping { --clip-width: 60%; }
+      .uber-clipping a { font-size: clamp(.52rem, 2.8cqw, 1.55rem); letter-spacing: -.02em; }
+    }
+    @media print {
+      .deck { display: block; width: 100%; padding: 0; }
+      .masthead, .site-footer { display: none; }
+      .stage { display: block; }
+      .slide { min-height: 0; break-after: page; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide:last-child { break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="masthead">
+      <a class="wordmark" href="#opening" aria-label="Home Stretch Identity, back to top"><span class="mark" aria-hidden="true"></span>Home Stretch Identity</a>
+      <a class="masthead-link" href="#pilot">Pilot a rollout</a>
+    </header>
+
+    <main class="stage">
+      <!-- Generated once from the LastLink repo deck (index.html), then edited here. -->
+      <section class="slide dark cover" id="opening" aria-labelledby="opening-title">
+        <div class="slide-body split">
+          <div>
+            <p class="eyebrow">Rounding third and heading for home</p>
+            <h1 id="opening-title">Home Stretch <em>Identity</em></h1>
+            <p class="lede">Drive adoption of proven identity tools. Close the gaps attackers count on.</p>
+          </div>
+          <figure class="cover-art">
+            <img src="assets/home-stretch-baseball.webp" width="1254" height="1254" alt="A runner halfway between third and home is backed by a directory, a security key, and a passkey. At home plate, a catcher waits for the throw beside symbols for AI, a phishing proxy, and voice cloning.">
+          </figure>
+        </div>
+        <div class="notes">
+          <p>We’re rounding third and heading for home. The runner has the industry behind him: identity platforms such as Microsoft Entra, hardware security keys from providers such as Yubico, and passkeys. The catcher represents attackers waiting for an opening, equipped with generative AI, phishing proxies such as Evilginx, and voice cloning.</p>
+          <p>The winning run is a protected user identity. Getting it across the plate takes sound positioning and a well-executed rollout. For an MSP, that means making stronger sign-in the everyday default, closing phishable fallback paths, and verifying who’s protected. Home Stretch Identity is a product concept for making that rollout repeatable.</p>
+        </div>
+      </section>
+
+      <section class="slide momentum-slide" id="passkey-momentum" aria-labelledby="momentum-title">
+        <div>
+          <h2 id="momentum-title">Identity security is rounding third</h2>
+          <p class="lede">The work now is to put proven tools customers already have into everyday use.</p>
+        </div>
+        <div class="slide-body split">
+          <figure class="momentum-art">
+            <img src="assets/rounding-third.webp" width="1672" height="941" alt="A third-base coach waves a runner toward home as he rounds the bag.">
+          </figure>
+          <figure class="momentum">
+            <figcaption>Passkeys in use worldwide</figcaption>
+            <ul class="momentum-milestones" role="list">
+              <li>
+                <strong>3B+</strong>
+                <span class="momentum-bar" style="--billions: 3" aria-hidden="true"></span>
+                <a href="https://fidoalliance.org/authenticate-2025-day-1-recap/"><time datetime="2025-10">Oct 2025</time></a>
+              </li>
+              <li>
+                <strong>5B</strong>
+                <span class="momentum-bar" style="--billions: 5" aria-hidden="true"></span>
+                <a href="https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/"><time datetime="2026-05">May 2026</time></a>
+              </li>
+              <li>
+                <strong>7B</strong>
+                <span class="momentum-bar" style="--billions: 7" aria-hidden="true"></span>
+                <a href="https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/"><time datetime="2026-10">Oct 2026</time></a>
+              </li>
+            </ul>
+            <p class="momentum-source">FIDO Alliance estimates. The October 2025 figure covers consumer accounts.</p>
+          </figure>
+        </div>
+        <div class="notes"><p>FIDO Alliance’s 2026 Passkey Index found that passkeys accounted for more than one-third of successful sign-ins across 15 participating consumer services. We’re rounding third, with proven technology already on the field. The winning run is still ahead: roll out the tools customers already have, make phishing-resistant sign-in routine, and verify who’s protected.</p></div>
+      </section>
+
+      <section class="slide scoreboard-slide" id="adoption-gap" aria-labelledby="adoption-gap-title">
+        <div>
+          <h2 id="adoption-gap-title">We’re still in the early innings</h2>
+          <p class="lede">Passkeys have momentum. Passwords are still everywhere.</p>
+        </div>
+        <div class="slide-body split">
+          <figure class="scoreboard">
+            <img src="assets/early-innings-scoreboard.webp" width="1672" height="941" alt="An outfield LED scoreboard in a packed stadium. Top of the fourth, tied 5–5. Away scored 2, 1, and 2 in the first three innings. Home scored 1, 2, and 2.">
+          </figure>
+          <figure class="credential-scale">
+            <div class="credential-pie" aria-hidden="true"></div>
+            <ul class="credential-legend" role="list">
+              <li>
+                <strong>7B</strong>
+                <p>Passkeys in use worldwide</p>
+                <a href="https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/">FIDO Alliance · 2026</a>
+              </li>
+              <li>
+                <strong>300B+</strong>
+                <p>Passwords used by humans and machines</p>
+                <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/639917-secure-employee-access-report-2025-final.pdf#page=2">Microsoft · 2025</a>
+              </li>
+            </ul>
+            <figcaption>Illustrative scale comparison using published estimates with different scopes.</figcaption>
+          </figure>
+        </div>
+        <div class="notes"><p>The scoreboard is about adoption across the market. Passkeys already have real momentum, and a lot of everyday sign-ins still depend on passwords.</p><p>The chart uses 300 billion as the lower bound of Microsoft’s estimate. The two estimates describe different populations and years, and accounts can have both a passkey and a password. For workforce context, 57% of organizations surveyed by FIDO Alliance reported that employees primarily used password-based sign-in, compared with 30% for passkey-based sign-in. <a href="https://fidoalliance.org/wp-content/uploads/2026/05/The-State-of-Passkeys-Global-Consumer-and-Workforce-Report-1.pdf#page=29">FIDO Alliance workforce survey, Q10</a></p></div>
+      </section>
+
+      <section class="slide scoreboard-slide" id="why-identity" aria-labelledby="why-title">
+        <div>
+          <h2 id="why-title">The game is tied</h2>
+          <p class="lede">Phishing’s share of breach entry points was about the same in the 2022 and 2026 reports.</p>
+        </div>
+        <div class="slide-body split">
+          <figure class="scoreboard">
+            <img src="assets/early-innings-scoreboard.webp" width="1672" height="941" alt="The outfield scoreboard reads 5–5 in the top of the fourth.">
+          </figure>
+          <figure class="breach-trend">
+            <h3>Phishing as a breach entry point</h3>
+            <div class="phishing-chart">
+              <div class="phishing-axis" aria-hidden="true"><span>25%</span><span>20%</span><span>15%</span><span>10%</span><span>5%</span><span>0%</span></div>
+              <div class="phishing-line" aria-hidden="true"></div>
+              <ul class="phishing-points" role="list">
+                <li style="--x: 0%; --y: var(--year-2022)"><time>2022</time><span class="phishing-value">~17%</span></li>
+                <li style="--x: 25%; --y: var(--year-2023)"><time>2023</time><span class="phishing-value">~12%</span></li>
+                <li style="--x: 50%; --y: var(--year-2024)"><time>2024</time><span class="phishing-value">~19%</span></li>
+                <li style="--x: 75%; --y: var(--year-2025)"><time>2025</time><span class="phishing-value">16%</span></li>
+                <li style="--x: 100%; --y: var(--year-2026)"><time>2026</time><span class="phishing-value">16%</span></li>
+              </ul>
+            </div>
+            <figcaption>
+              <strong>Phishing accounted for 16% of breach entry points in each of the last two DBIR editions.</strong>
+              <a href="https://www.verizon.com/business/resources/T201/reports/2026-dbir-data-breach-investigations-report.pdf#page=10">Source: Verizon 2026 Data Breach Investigations Report, Figure 5</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="notes"><p>The score is a visual for the stalemate. Phishing’s share of breach entry points fluctuated across five DBIR editions and held at 16% in the last two. The chart excludes error and misuse breaches. The figures for 2022–2024 are approximate readings from Figure 5.</p></div>
+      </section>
+
+      <section class="slide wide-art-slide" id="ai-phishing" aria-labelledby="ai-phishing-title">
+        <div class="slide-body">
+          <h2 id="ai-phishing-title">Attackers don’t play by the same rules</h2>
+          <figure class="wide-art">
+            <img src="assets/opposing-dugout.webp" width="1774" height="887" alt="A player in the opposing dugout strikes a metal trash can. A No Steroids sign hangs above a tin of pine tar and a stained baseball and glove. Attacker-tool symbols appear on the right.">
+            <figcaption class="dugout-tools">Generative AI · Evilginx · Voice cloning</figcaption>
+          </figure>
+        </div>
+        <div class="notes"><p>The trash-can signal, the scuffed steroid ban, and pine tar on the ball and glove show a fictional team looking for an unfair advantage. A fake request can sound like your help desk, read like your manager wrote it, and send you to a sign-in page that looks familiar. That’s what stronger sign-in has to hold up against. <a href="https://www.verizon.com/business/resources/T201/reports/2026-dbir-data-breach-investigations-report.pdf#page=12">Verizon 2026 DBIR, generative AI and social engineering</a></p></div>
+      </section>
+
+      <section class="slide identity-slide" id="adoption-complexity" aria-labelledby="adoption-complexity-title">
+        <div class="slide-body">
+          <div>
+            <h2 id="adoption-complexity-title">Identity is messy</h2>
+            <p class="lede">The roster is always changing.</p>
+          </div>
+          <div class="identity-evidence">
+            <figure class="identity-figure">
+              <img src="assets/clubhouse-roster.webp" width="1774" height="887" alt="A baseball clubhouse roster board shows the starting lineup, affiliate rosters, and call-ups. A hand moves a player tile.">
+            </figure>
+            <div class="human-element">
+              <strong>62%</strong>
+              <p>of breaches involved a non-malicious human element.</p>
+              <a href="https://www.verizon.com/business/resources/T201/reports/2026-dbir-data-breach-investigations-report.pdf#page=20">Verizon 2026 DBIR · Figure 19</a>
+            </div>
+          </div>
+          <div class="columns">
+            <div class="column">
+              <h3>Organizations change</h3>
+              <p>Acquisitions bring new teams, directories, and sign-in policies.</p>
+            </div>
+            <div class="column">
+              <h3>People change roles</h3>
+              <p>Employees join and leave, contractors rotate, and admin access changes hands.</p>
+            </div>
+            <div class="column">
+              <h3>Teams work everywhere</h3>
+              <p>Remote and offshore teams use different devices and ways to reach company systems.</p>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p>Fans see the starting lineup. The club also manages the farm system, trades, and call-ups. An MSP has the same kind of moving roster. An acquisition can bring its own identity provider or a mix of on-premises Active Directory and cloud services. People join, change roles, and leave while teams access systems through browsers, VPNs, or virtual desktops. A rollout has to keep up with those changes.</p>
+          <p>Every roster change is a moment to get access right. Verizon’s figure captures the broader non-malicious human contribution across the breaches it analyzed.</p>
+          <p><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators/#phishing-resistance">NIST SP 800-63B-4 · Phishing resistance</a> · <a href="https://fidoalliance.org/wp-content/uploads/2026/05/The-State-of-Passkeys-Global-Consumer-and-Workforce-Report-1.pdf#page=41">FIDO Alliance · Workforce adoption barriers</a> · <a href="https://learn.microsoft.com/en-us/intune/solutions/passwordless">Microsoft Learn · Hybrid and legacy access</a> · <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-plan-rdp-phishing-resistant-passwordless-authentication">Microsoft Learn · Remote Desktop</a></p>
+        </div>
+      </section>
+
+      <section class="slide evolution-slide" id="attackers-and-defenders" aria-labelledby="evolution-title">
+        <div class="slide-body">
+          <h2 id="evolution-title">New attackers are on deck</h2>
+          <div class="evolution-visuals">
+            <figure class="on-deck-photo">
+              <img src="assets/next-hitter.webp" width="1254" height="1254" alt="A batter steps into the box beside home plate under the lights at a night game.">
+            </figure>
+            <figure class="media-stack">
+              <img src="assets/media-stack.webp" width="1774" height="887" alt="">
+              <ul class="media-clippings" role="list" aria-label="Three media clippings">
+                <li class="uber-clipping">
+                  <span>Axios · Uber · 2023</span>
+                  <a href="https://www.axios.com/2023/08/23/lapsus-hacker-uber-nvidia-rockstar-trial">Teenager hacked Uber, Nvidia and Rockstar Games, London jury rules</a>
+                </li>
+                <li class="mgm-clipping">
+                  <span>Financial Times via Ars Technica · MGM · 2023</span>
+                  <a href="https://arstechnica.com/security/2023/09/a-phone-call-to-helpdesk-was-likely-all-it-took-to-hack-mgm/">A phone call to helpdesk was likely all it took to hack MGM</a>
+                </li>
+                <li class="musk-clipping">
+                  <span>Elon Musk on X · RSA‑2048 rumor · 2026</span>
+                  <a href="https://x.com/elonmusk/status/2127095392907248028">“I’ve heard this from a few people”</a>
+                </li>
+              </ul>
+            </figure>
+          </div>
+          <div class="columns evolution-points">
+            <div class="column"><h3>Weak authentication is still in use.</h3></div>
+            <div class="column"><h3>Onboarding and recovery both need strong identity checks.</h3></div>
+            <div class="column"><h3>Cryptography is changing.</h3></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p>The next attacker may go after a different part of the same identity system.</p>
+          <p>Uber’s 2022 breach shows how a contractor could be pressured into approving an MFA prompt. Reporting on MGM in 2023 pointed to help-desk impersonation as the likely entry point. The lesson for onboarding and recovery is to verify the person before issuing a credential or restoring access. Musk’s reply repeated an unverified RSA‑2048 rumor. NIST’s post-quantum standards give security teams a concrete basis for planning future credential migrations.</p>
+          <p><a href="https://www.cisa.gov/sites/default/files/2024-10/24_0424_NECP_Webinar_MFA_Slide_Presentation_24_1015_508C.pdf#page=23">CISA · Uber case study</a> · <a href="https://csrc.nist.gov/pubs/sp/800/63/A/4/final">NIST · Identity proofing and enrollment</a> · <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">NIST · Post-quantum cryptography</a> · <a href="https://www.qtransitionlabs.com/news/2026-11-29-musk-rsa-2048-rumor-validity/">Quantum Transition Labs · RSA‑2048 rumor context</a></p>
+        </div>
+      </section>
+
+      <section class="slide dark wide-art-slide" id="winning-run-plan" aria-labelledby="winning-run-plan-title">
+        <div class="slide-body">
+          <h2 id="winning-run-plan-title">How do we drive in the winning run?</h2>
+          <figure class="wide-art">
+            <img src="assets/dugout-coaches.webp" width="1774" height="887" alt="Three coaches quietly watch the field from the dugout rail during a night game.">
+            <figcaption class="service-sequence">Training · Driving adoption · Integrating · Monitoring</figcaption>
+          </figure>
+        </div>
+        <div class="notes"><p>Before choosing rollout steps, we look at what customers already have, where people sign in, and which users and applications still rely on phishable paths. That gives us a baseline and helps us pick a first group to train and deploy.</p></div>
+      </section>
+
+      <section class="slide wide-art-slide" id="training" aria-labelledby="training-title">
+        <div class="slide-body">
+          <div>
+            <p class="eyebrow">Training</p>
+            <h2 id="training-title">Practice the rollout</h2>
+          </div>
+          <figure class="wide-art">
+            <img src="assets/practice-training.webp" width="1774" height="887" alt="One coach walks a group of players through a drill in a modern indoor baseball practice facility.">
+          </figure>
+          <ul class="columns service-points" role="list">
+            <li class="column"><h3>In-person workshops</h3></li>
+            <li class="column"><h3>Enrollment and recovery drills</h3></li>
+            <li class="column"><h3>A rollout plan your team can run</h3></li>
+          </ul>
+        </div>
+        <div class="notes"><p>I offer in-person workshops for MSPs, IT admins, and help-desk teams deploying stronger sign-in. We practice enrollment with the customer’s tools and rehearse onboarding, lost-device recovery, and common support requests.</p><p>The workshop is tailored to the identity provider, device mix, and rollout scope. The team leaves with a plan it can put into practice.</p></div>
+      </section>
+
+      <section class="slide wide-art-slide" id="driving-adoption" aria-labelledby="driving-adoption-title">
+        <div class="slide-body">
+          <div>
+            <p class="eyebrow">Driving adoption</p>
+            <h2 id="driving-adoption-title">Deploy proven technology</h2>
+          </div>
+          <figure class="wide-art">
+            <img src="assets/clubhouse-equipment.webp" width="1774" height="887" alt="A clubhouse equipment manager hands a player a new helmet beside bats, gloves, and cleats, with identity-tool icons above the counter.">
+          </figure>
+          <ul class="columns service-points" role="list">
+            <li class="column"><h3>Passkeys, YubiKeys, and authenticator apps</h3></li>
+            <li class="column"><h3>Guided rollout in waves</h3></li>
+            <li class="column"><h3>Close phishable fallbacks</h3></li>
+          </ul>
+        </div>
+        <div class="notes"><p>Gear only helps once players use it. We match supported FIDO2 methods to each team’s roles, devices, and workflows, using the customer’s existing identity platforms and authenticators.</p><p>We guide enrollment in waves, help employees use their new credentials for everyday sign-in, and enforce stronger sign-in as each group is ready. Then we help close the phishable fallbacks.</p></div>
+      </section>
+
+      <section class="slide wide-art-slide" id="integrations" aria-labelledby="integrations-title">
+        <div class="slide-body">
+          <div>
+            <p class="eyebrow">Integrating</p>
+            <h2 id="integrations-title">Cover every sign-in path</h2>
+          </div>
+          <figure class="wide-art">
+            <img src="assets/stadium-integrations.webp" width="1774" height="887" alt="A stadium concourse connects offices, a team bus, a concessions stand, and developmental players. Teal passkey symbols connect the different operations.">
+          </figure>
+          <ul class="columns service-points" role="list">
+            <li class="column"><h3>Multiple IdPs and tenants</h3></li>
+            <li class="column"><h3>On-prem and cloud apps</h3></li>
+            <li class="column"><h3>VPN, Remote Desktop, and VDI</h3></li>
+          </ul>
+        </div>
+        <div class="notes"><p>The offices, buses, concessions, and farm teams represent the different environments that employees, contractors, and admins rely on. An acquired team may come with a separate tenant or IdP. A legacy app may still rely on Active Directory alongside Microsoft Entra ID.</p><p>I help customers map who signs in where, validate what each system supports, and plan how to close the paths that are still phishable. Integration scope depends on the customer’s environment.</p></div>
+      </section>
+
+      <section class="slide wide-art-slide" id="coverage" aria-labelledby="coverage-title">
+        <div class="slide-body">
+          <div>
+            <p class="eyebrow">Monitoring</p>
+            <h2 id="coverage-title">Measure who’s protected</h2>
+          </div>
+          <figure class="wide-art">
+            <img src="assets/baseball-analytics.webp" width="1774" height="887" alt="Three baseball operations staff review charts and a score sheet in a stadium analysis room.">
+          </figure>
+          <ul class="columns service-points" role="list">
+            <li class="column"><h3>Enrollment, usage, and enforcement</h3></li>
+            <li class="column"><h3>Fallbacks and exceptions</h3></li>
+            <li class="column"><h3>Verified coverage by customer</h3></li>
+          </ul>
+        </div>
+        <div class="notes"><p>Home Stretch Identity tooling is designed to track enrollment, actual use, and policy enforcement against a baseline. MSPs can review progress by customer and cohort, with open fallbacks, exceptions, and gaps in the evidence surfaced along the way.</p><p>Verified phishing-resistant coverage measures the share of in-scope users whose stronger sign-in can be verified. That means evidence of enforcement, closed phishable alternatives, and protected onboarding and recovery. Keep unknowns visible so customers know where more work or evidence is needed.</p></div>
+      </section>
+
+      <section class="slide wide-art-slide" id="winning-run" aria-labelledby="winning-run-title">
+        <div class="slide-body">
+          <div>
+            <h2 id="winning-run-title">Drive home the winning run</h2>
+            <p class="lede">Stronger sign-in. Verified coverage.</p>
+          </div>
+          <figure class="wide-art">
+            <img src="assets/winning-run.webp" width="1774" height="887" alt="A runner reaches home plate as the umpire signals safe and teammates celebrate.">
+          </figure>
+        </div>
+        <div class="notes"><p>Here’s the play we set up at the start. Train the team, drive adoption of proven tools, cover the sign-in paths they rely on, and measure who’s protected. Bringing the run home means people sign in securely in everyday work, including when they join, change roles, or need to recover access.</p></div>
+      </section>
+
+      <section class="slide dark wide-art-slide" id="pilot" aria-labelledby="pilot-title">
+        <div class="slide-body">
+          <div>
+            <h2 id="pilot-title">My door is <em>open</em></h2>
+            <p class="closing-ask">Let’s pilot one customer rollout together.</p>
+            <p class="pilot-actions">
+              <a href="mailto:tommy.r.warner@gmail.com?subject=Home%20Stretch%20Identity%20pilot">Email me</a>
+              <a href="https://www.linkedin.com/in/tommy-warner-32015b29/">LinkedIn</a>
+            </p>
+          </div>
+          <div class="pilot-visuals">
+            <figure class="headshot">
+              <img src="assets/headshot.webp" width="1200" height="800" alt="Tommy Warner smiling in a blue plaid blazer and black T-shirt.">
+            </figure>
+            <figure class="pilot-door">
+              <img src="assets/open-door.webp" width="1774" height="887" alt="A baseball coach stands beside an open clubhouse office door after the game.">
+            </figure>
+          </div>
+        </div>
+        <div class="notes"><p>I’m looking to collaborate with MSPs, identity teams, and integration partners. Bring a candidate customer, the identity tools they already have, or a sign-in path that keeps holding up the rollout.</p><p>We can define a pilot cohort, agree on what protection we can verify, and see what would make the service repeatable across customers.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Home Stretch Identity</p>
+    </footer>
+  </div>
+
+</body>
+</html>
